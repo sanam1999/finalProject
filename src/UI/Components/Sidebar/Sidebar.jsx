@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+import { PATHS } from '../../Constants/Path'
 import {
   FaSearch,
   FaGlobe,
@@ -11,30 +13,39 @@ import {
   FaToolbox,
   FaBookOpen,
 } from "react-icons/fa";
-import { Item } from "./SidebarItem";
-
 import "./Sidebar.css";
 
-function Sidebar({type,settype}) {
-  const list = [
-   {name: "All", icon: <FaBookOpen />},
-  { name: "Information Gathering", icon: <FaSearch /> },
-  { name: "Web Application Hacking", icon: <FaGlobe /> },
-  { name: "Network Hacking Tools", icon: <FaNetworkWired /> },
-  { name: "Exploitation Tools", icon: <FaBug /> },
-  { name: "Reverse Shell & Listener Tools", icon: <FaTerminal /> },
-  { name: "Malware Testing Tools", icon: <FaBiohazard /> },
-  { name: "Social Engineering / Phishing", icon: <FaUserSecret /> },
-  { name: "Post Exploitation Tools", icon: <FaTools /> },
-  { name: "Mobile Hacking", icon: <FaMobileAlt /> },
-  { name: "All-in-One Toolkits", icon: <FaToolbox /> },
-];
 
-   return (
-     <div className="Sidebar">
-        <Item list={list} settype={settype} type={type}/>
-     </div>
-   );
+function Sidebar({ type, settype }) {
+  const list = [
+    { name: "Dashboard", icon: <FaBookOpen />, path: PATHS.dashboard },
+    { name: "Information Gathering", icon: <FaSearch />, path: PATHS.informationGathering },
+    { name: "Web Application Hacking", icon: <FaGlobe />, path: PATHS.webApplicationHacking },
+    { name: "Network Scan", icon: <FaNetworkWired />, path: PATHS.networkScanTool },
+    { name: "Exploitation Tools", icon: <FaBug />, path: PATHS.exploitationTools },
+    { name: "Reverse Shell & Listener Tools", icon: <FaTerminal />, path: PATHS.reverseShell },
+    { name: "Malware Testing Tools", icon: <FaBiohazard />, path: PATHS.malwareTesting },
+    { name: "Social Engineering / Phishing", icon: <FaUserSecret />, path: PATHS.socialEngineering },
+    { name: "Post Exploitation Tools", icon: <FaTools />, path: PATHS.postExploitation },
+    { name: "Mobile Hacking", icon: <FaMobileAlt />, path: PATHS.mobileHacking },
+    { name: "All-in-One Toolkits", icon: <FaToolbox />, path: PATHS.allInOneToolkits },
+  ];
+
+  return (
+    <div className="Sidebar">
+      {list.map((item, index) => (
+        <Link
+          to={item.path}
+          key={index}
+          className={`Singelitem ${item.name === type ? "active" : ""}`}
+          onClick={settype ? () => settype(item.name) : undefined}
+        >
+          {item.icon}
+          <p>{item.name}</p>
+        </Link>
+      ))}
+    </div>
+  );
 }
 
 export default Sidebar;
